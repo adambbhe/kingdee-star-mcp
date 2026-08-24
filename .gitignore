@@ -1,0 +1,18 @@
+# 凭据，绝对不要提交
+.env
+*.env
+!.env.example
+
+# 联调日志（可能含 token / 业务数据）
+*.log
+connection_test_*.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/

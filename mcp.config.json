@@ -1,0 +1,24 @@
+{
+  "_comment": "OpenClaw / Claude Desktop / Cursor 等 MCP 客户端配置。将本对象合并到客户端的 mcpServers 配置中。凭据建议放 .env 而非写在这里。",
+  "mcpServers": {
+    "kingdee-star": {
+      "command": "python",
+      "args": ["-m", "kingdee_star.server"],
+      "cwd": "/path/to/kingdee_star",
+      "env": {
+        "JDY_ENV": "sandbox",
+        "JDY_BASE_SANDBOX": "https://api.kingdee.com",
+        "JDY_API_PREFIX": "/jdy/v2",
+        "JDY_ROUTER_ADDR": "<授权推送报文里的 domain，如 https://tf.jdy.com>",
+        "JDY_CLIENT_ID": "<开放平台应用ID>",
+        "JDY_CLIENT_SECRET": "<开放平台应用Secret>",
+        "JDY_OUTER_INSTANCE_ID": "<第三方实例ID>",
+        "JDY_APP_KEY": "<租户 appKey>",
+        "JDY_APP_SECRET": "<租户 appSecret>",
+        "JDY_APP_TOKEN": "",
+        "JDY_READONLY": "false",
+        "JDY_ALLOW_FILL": "true"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kingdee-star-mcp"
+version = "0.2.0"
+description = "金蝶云星辰 MCP Server（jdy 开放网关）for OpenClaw/Agent"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp[cli]>=1.2", "requests>=2.31", "python-dotenv>=1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+kingdee-star-mcp = "kingdee_star.server:main"
+
+[project.urls]
+Repository = "https://github.com/adambbhe/kingdee-star-mcp"
+
+[tool.setuptools]
+packages = ["kingdee_star"]

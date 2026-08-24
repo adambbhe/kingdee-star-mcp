@@ -1,0 +1,46 @@
+{
+  "name": "kingdee-star",
+  "displayName": "金蝶云星辰 MCP 插件（jdy 开放网关）",
+  "version": "0.2.0",
+  "description": "将金蝶云星辰作为 MCP Server 暴露给 OpenClaw/Agent：只读查询(科目/凭证/发票/收付款/往来/报销详情) + 发票税额计算 + 报销单待录入报文生成。一期只读；付款/凭证禁写。注意：开放平台无报销单写入接口。",
+  "author": "GC032 项目组",
+  "runtime": "python>=3.10",
+  "entry": {
+    "type": "mcp-server",
+    "transport": "stdio",
+    "command": "python",
+    "args": ["-m", "kingdee_star.server"]
+  },
+  "capabilities": {
+    "meta": ["kdy_health", "kdy_auth_fetch_token", "kdy_current_user"],
+    "read": [
+      "kdy_list_account", "kdy_list_account_type",
+      "kdy_list_voucher", "kdy_get_voucher",
+      "kdy_list_invoice", "kdy_get_invoice",
+      "kdy_list_ar_receive", "kdy_list_ap_pay",
+      "kdy_reconciliation", "kdy_customer_debt",
+      "kdy_get_reimb_detail", "kdy_list_expense"
+    ],
+    "compute": ["kdy_calc_invoice_tax"],
+    "controlled_write": ["kdy_fill_reimbursement"]
+  },
+  "security": {
+    "readonly_default": false,
+    "controlled_write_whitelist": ["POST /jdy/v2/ebx/reimb (draft, dry-run only)"],
+    "write_api_available": false,
+    "write_api_note": "金蝶开放平台 ebx 模块仅有 reimb_detail，无任何报销单保存接口，故受控写入只能产出待录入报文",
+    "forbidden": [
+      "POST /jdy/v2/fi/voucher", "POST /jdy/v2/fi/voucher_reverse",
+      "POST /jdy/v2/arap/ap_credit", "POST /jdy/v2/arap/ar_credit",
+      "POST /jdy/v2/fi/account",
+      "POST /jdy/v2/ebx/reimb_submit", "POST /jdy/v2/ebx/reimb_approve"
+    ],
+    "audit": true
+  },
+  "config_env": [
+    "JDY_ENV", "JDY_API_PREFIX", "JDY_ROUTER_ADDR",
+    "JDY_CLIENT_ID", "JDY_CLIENT_SECRET",
+    "JDY_OUTER_INSTANCE_ID", "JDY_APP_KEY", "JDY_APP_SECRET", "JDY_APP_TOKEN",
+    "JDY_READONLY", "JDY_ALLOW_FILL"
+  ]
+}
